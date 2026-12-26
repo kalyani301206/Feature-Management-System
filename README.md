@@ -1,56 +1,52 @@
 # 🚀 Feature Management System with Release Control
 
-\<p align="center">
-&#x20; \<b>A Web-Based Application for Feature Management and Release Control\</b>
-\</p>
+### A Web-Based Application for Feature Management and Release Control
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge\&logo=postgresql\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge\&logo=redis\&logoColor=white)" />
-\</p>
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
 ---
 
 ## 📌 About the Project
 
-The **Feature Management System with Release Control** is a web-based application developed to simplify the management of software features and their release process.
+The **Feature Management System with Release Control** is a web-based application designed to simplify software feature management and release control.
 
-The application provides a centralized approach to managing features, controlling their availability, and organizing releases. It aims to make feature management more structured and efficient.
+It provides a centralized platform to manage application features, control their availability, and organize release activities.
 
 This project was developed as part of the **Infosys Springboard Virtual Internship – 2026**.
 
 ## 🎯 Project Objectives
 
-- To provide a centralized platform for feature management.
-- To simplify feature availability management.
-- To support controlled feature releases.
-- To organize feature-related activities.
-- To improve the efficiency of application release management.
+- Simplify application feature management.
+- Provide centralized feature control.
+- Support controlled feature releases.
+- Organize feature-related activities.
+- Improve the efficiency of release management.
 
-## ✨ Key Highlights
+## ✨ Key Features
 
 - 🌐 Web-based application.
 - ⚙️ Backend development using FastAPI.
 - 🗄️ Database integration.
 - 🔄 Database migration support.
-- 🧩 Modular application structure.
-- 🛠️ Organized backend services and API routes.
+- 🧩 Modular application architecture.
+- 🛠️ Organized API routes and backend services.
 
-## 🧰 Technologies Used
+## 🧰 Tech Stack
 
-| Technology   | Purpose               |
-| ------------ | --------------------- |
-| Python       | Backend programming   |
-| FastAPI      | Backend framework     |
-| PostgreSQL   | Database management   |
-| Redis        | Caching               |
-| HTML         | Web page structure    |
-| CSS          | Styling               |
-| JavaScript   | Frontend interactions |
-| Alembic      | Database migrations   |
-| Git & GitHub | Version control       |
+| Technology | Description |
+|:---|:---|
+| 🐍 Python | Backend Programming |
+| ⚡ FastAPI | Backend Framework |
+| 🐘 PostgreSQL | Database Management |
+| 🔴 Redis | Caching |
+| 🌐 HTML | Web Page Structure |
+| 🎨 CSS | Styling |
+| ⚙️ JavaScript | Frontend Interactions |
+| 🔄 Alembic | Database Migrations |
+| 📂 Git & GitHub | Version Control |
 
 ## 📂 Project Structure
 
@@ -74,29 +70,29 @@ Feature-Management-System/
 └── requirements.txt
 ```
 
-## ⚙️ Installation and Setup
+## ⚙️ Installation & Setup
 
 Follow these steps to run the project locally.
 
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/kalyani301206/Feature-Management-System.git
 ```
 
-### 2. Navigate to the Project Directory
+**2. Navigate to the project directory**
 
 ```bash
 cd Feature-Management-System
 ```
 
-### 3. Create a Virtual Environment
+**3. Create a virtual environment**
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate the Virtual Environment
+**4. Activate the virtual environment**
 
 For Windows:
 
@@ -104,53 +100,55 @@ For Windows:
 venv\Scripts\activate
 ```
 
-### 5. Install Dependencies
+**5. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+**6. Configure environment variables**
 
 Create a `.env` file and configure the required database and service settings.
 
-**Important:** Never upload passwords, API keys, or private credentials to GitHub.
+🔐 **Security Note:** Never upload passwords, API keys, or private credentials to GitHub.
 
-### 7. Run the Application
+**7. Run the application**
 
 Start the application using the appropriate FastAPI entry point and configuration.
 
-## 🎓 Internship Details
+## 🎓 Internship Information
 
-| Details    | Information                                    |
-| ---------- | ---------------------------------------------- |
-| Internship | Infosys Springboard Virtual Internship         |
-| Year       | 2026                                           |
-| Project    | Feature Management System with Release Control |
-| Domain     | Web Application Development                    |
-| Role       | Project Developer                              |
+| Details | Information |
+|:---|:---|
+| Internship | Infosys Springboard Virtual Internship |
+| Year | 2026 |
+| Project | Feature Management System with Release Control |
+| Domain | Web Application Development |
+| Role | Project Developer |
 
-## 💡 Learning Outcomes
+## 📚 Learning Outcomes
 
-Through this project, I gained practical exposure to:
+Through this project, I gained practical experience in:
 
 - Backend application development.
 - REST API development.
 - Database integration and management.
 - Application architecture.
 - Version control using Git and GitHub.
-- Understanding feature management and release control.
+- Feature management and release control concepts.
 
-## 👩‍💻 Author
+## 👩‍💻 About the Developer
 
-**Madini Kalyani**
+### Madini Kalyani
 
-B.Tech – Electronics and Communication Engineering
+🎓 B.Tech – Electronics and Communication Engineering
 
-GitHub: [@kalyani301206](https://github.com/kalyani301206)
+🔗 **GitHub:** [kalyani301206](https://github.com/kalyani301206)
 
 ---
 
-\<p align="center">   ⭐ If you find this project interesting, feel free to explore the repository! \</p>
+### ⭐ Thank You for Visiting!
 
-\<p align="center">   \<b>Built with dedication and continuous learning 💙\</b> \</p>
+Thank you for exploring my project.
+
+**Built with 💙, dedication and continuous learning.**

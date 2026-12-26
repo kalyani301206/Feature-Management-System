@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 360px;
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+        .field { margin-bottom: 16px; position: relative; }
+        label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        input:focus { outline: none; border-color: #667eea; }
+        .error-text { color: #e53935; font-size: 12px; margin-top: 4px; display: none; }
+        .toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 33px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #888;
+            user-select: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        button:disabled { background: #aaa; cursor: not-allowed; }
+        button:hover:not(:disabled) { background: #5563c1; }
+        #message { margin-top: 14px; text-align: center; font-size: 14px; }
+        .link-row { text-align: center; margin-top: 16px; font-size: 13px; }
+        .link-row a { color: #667eea; text-decoration: none; }
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Create Account</h2>
+
+        <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="full_name" placeholder="Your name">
+            <div class="error-text" id="name_error">Full name is required</div>
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div class="error-text" id="email_error">Enter a valid email address</div>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="At least 6 characters">
+            <span class="toggle-eye" onclick="togglePassword()">Show</span>
+            <div class="error-text" id="password_error">Password must be at least 6 characters</div>
+        </div>
+
+        <button id="submitBtn" onclick="signup()">Sign Up</button>
+        <p id="message"></p>
+        <div class="link-row">Already have an account? <a href="login.html">Log in</a></div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('user')) {
+    window.location.href = 'home.html';
+}
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            const eye = document.querySelector('.toggle-eye');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                eye.innerText = 'Hide';
+            } else {
+                pwd.type = 'password';
+                eye.innerText = 'Show';
+            }
+        }
+
+        function validate() {
+            let valid = true;
+            const name = document.getElementById('full_name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            document.getElementById('name_error').style.display = 'none';
+            document.getElementById('email_error').style.display = 'none';
+            document.getElementById('password_error').style.display = 'none';
+
+            if (!name) {
+                document.getElementById('name_error').style.display = 'block';
+                valid = false;
+            }
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('email_error').style.display = 'block';
+                valid = false;
+            }
+            if (password.length < 6) {
+                document.getElementById('password_error').style.display = 'block';
+                valid = false;
+            }
+            return valid;
+        }
+
+        async function signup() {
+            if (!validate()) return;
+
+            const full_name = document.getElementById('full_name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('submitBtn');
+            const message = document.getElementById('message');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>Creating account...';
+            message.innerText = '';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ full_name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    message.style.color = 'green';
+                    message.innerText = 'Account created! Redirecting to login...';
+                    setTimeout(() => window.location.href = 'login.html', 1200);
+                } else {
+                    message.style.color = '#e53935';
+                    message.innerText = data.detail || 'Signup failed. Try a different email.';
+                    btn.disabled = false;
+                    btn.innerText = 'Sign Up';
+                }
+            } catch (err) {
+                message.style.color = '#e53935';
+                message.innerText = 'Could not reach server. Is the backend running?';
+                btn.disabled = false;
+                btn.innerText = 'Sign Up';
+            }
+        }
+    </script>
+</body>
+</html>
